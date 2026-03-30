@@ -1,0 +1,78 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fundo da página */
+body {
+    font-family: "Roboto", sans-serif;
+    background: #153681; /* azul escuro */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Container do formulário */
+form {
+    background: #0e234e;
+    padding: 30px 35px;
+    border-radius: 12px;
+    width: 350px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* Labels */
+form label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 5px;
+    color: #fbbf24; /* amarelo queimado */
+    font-size: 14px;
+}
+
+/* Inputs */
+form input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #374151;
+    background: #2e405e;
+    color: #fff;
+    outline: none;
+    transition: 0.3s;
+}
+
+/* Foco nos inputs */
+form input:focus {
+    border-color: #fbbf24;
+    box-shadow: 0 0 8px rgba(251, 191, 36, 0.5);
+}
+
+/* Botão */
+form input[type="submit"] {
+    margin-top: 20px;
+    background: #f59e0b; /* amarelo queimado mais forte */
+    color: #111827;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Hover botão */
+form input[type="submit"]:hover {
+    background: #fbbf24;
+    transform: translateY(-2px);
+}
+
+/* Placeholder */
+::placeholder {
+    color: #9ca3af;
+}
