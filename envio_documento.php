@@ -2,16 +2,16 @@
 
 require 'conexao.php';
 
-$duimp = $_POST["duimp"];
-$processo_interno = $_POST['processo_interno'];
-$proc = $_POST['proc'];
-$numero_bl = $_POST['numero_bl'];
-$numero_container = $_POST['numero_container'];
-$motorista = $_POST['motorista'];
-$placa = $_POST['placa'];
-$qnt_pallets = $_POST['qnt_pallets'];
-$valor_nf = $_POST['valor_nf'];
-$data_entrada = $_POST['data_entrada'];
+$duimp = mysqli_real_escape_string($con, $_POST["duimp"]);
+$processo_interno = mysqli_real_escape_string($con, $_POST['processo_interno']);
+$proc = mysqli_real_escape_string($con, $_POST['proc']);
+$numero_bl = mysqli_real_escape_string($con, $_POST['numero_bl']);
+$numero_container = mysqli_real_escape_string($con, $_POST['numero_container']);
+$motorista = mysqli_real_escape_string($con, $_POST['motorista']);
+$placa = mysqli_real_escape_string($con, $_POST['placa']);
+$qnt_pallets = mysqli_real_escape_string($con, $_POST['qnt_pallets']);
+$valor_nf = mysqli_real_escape_string($con, $_POST['valor_nf']);
+$data_entrada = mysqli_real_escape_string($con, $_POST['data_entrada']);
 
 
 $sql = "INSERT INTO bdtranspoli 

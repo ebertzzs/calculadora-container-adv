@@ -1,6 +1,6 @@
 <?php
 
-require 'conxeao.php';
+require 'conexao.php';
 
 header('Content-Type: application/json');
 date_default_timezone_set('America/Sao_Paulo');
@@ -31,6 +31,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $iss = $resultadoFinal * 0.05;
     $valorFinal = $resultadoFinal + $iss;
 
+    $dados = null;
+
+    if (isset($_POST['duimp'])) {
+        $dados = [
+            'duimp' => $_POST['duimp'],
+            'processo_interno' => $_POST['processo_interno'] ?? '',
+            'numero_container' => $_POST['numero_container'] ?? '',
+        ];
+    }
 
     echo json_encode([
         'diffDays' => $diffDays,
@@ -38,5 +47,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'ADV' => number_format($ADV, 2, ',', '.'),
         'resultadoFinal' => number_format($resultadoFinal, 2, ',', '.'),
         'valorFinal' => number_format($valorFinal, 2, ',', '.'),
+        'dados' => $dados,
     ]);
 }

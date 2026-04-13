@@ -56,13 +56,15 @@ tr:hover { background: #f9f9f9; }
 <tr>
     <td><?= $row['id'] ?></td>
     <td><?= $row['duimp'] ?></td>
+    <td><?= $row['processo_interno'] ?></td>
     <td><?= $row['numero_container'] ?></td>
     <td><?= $row['qnt_pallets'] ?></td>
-
+    <td>R$ <?= number_format($row['valor_nf'], 2, ',', '.') ?></td>
     <td><?= $dias ?></td>
     <td>R$ <?= number_format($armazenagem, 2, ',', '.') ?></td>
     <td>R$ <?= number_format($adv, 2, ',', '.') ?></td>
     <td><strong>R$ <?= number_format($valorFinal, 2, ',', '.') ?></strong></td>
+    <td><?= $row['data_entrada'] ?></td>
 </tr>
 <?php } ?>
 
