@@ -78,7 +78,7 @@ switch ($action) {
         $valor_armazenagem_unitario = (float)($_POST['valor_armazenagem_unitario'] ?? 1.30);
         $taxa_adv = (float)($_POST['taxa_adv'] ?? 0.0015);
 
-        if ($id <= 0 || $descricao === '' || $data_entrada === '') {
+        if ($id <= 0 || $descricao === '' || $data_entrada === '' || $pallets <= 0) {
             echo json_encode(['success' => false, 'message' => 'Dados invalidos.']);
             exit;
         }
