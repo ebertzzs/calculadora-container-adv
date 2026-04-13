@@ -64,7 +64,7 @@ switch ($action) {
             $row['calculo'] = calcular($row);
             echo json_encode(['success' => true, 'tarefa' => $row]);
         } else {
-            echo json_encode(['success' => false, 'message' => 'Erro ao salvar: ' . mysqli_error($con)]);
+            echo json_encode(['success' => false, 'message' => 'Erro ao salvar.']);
         }
         break;
 
@@ -110,7 +110,7 @@ switch ($action) {
             $row['calculo'] = calcular($row);
             echo json_encode(['success' => true, 'tarefa' => $row]);
         } else {
-            echo json_encode(['success' => false, 'message' => 'Erro ao atualizar: ' . mysqli_error($con)]);
+            echo json_encode(['success' => false, 'message' => 'Erro ao atualizar.']);
         }
         break;
 
@@ -141,10 +141,13 @@ switch ($action) {
         $novo_status = ($row['status'] === 'pendente') ? 'concluido' : 'pendente';
         $data_saida_update = ($novo_status === 'concluido') ? ", data_saida = CURDATE()" : ", data_saida = NULL";
 
-        mysqli_query($con, "UPDATE tarefas SET status = '$novo_status' $data_saida_update WHERE id = $id");
-        $updated = mysqli_fetch_assoc(mysqli_query($con, "SELECT * FROM tarefas WHERE id = $id"));
-        $updated['calculo'] = calcular($updated);
-        echo json_encode(['success' => true, 'tarefa' => $updated]);
+        if (mysqli_query($con, "UPDATE tarefas SET status = '$novo_status' $data_saida_update WHERE id = $id")) {
+            $updated = mysqli_fetch_assoc(mysqli_query($con, "SELECT * FROM tarefas WHERE id = $id"));
+            $updated['calculo'] = calcular($updated);
+            echo json_encode(['success' => true, 'tarefa' => $updated]);
+        } else {
+            echo json_encode(['success' => false, 'message' => 'Erro ao atualizar status.']);
+        }
         break;
 
     default:
